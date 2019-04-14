@@ -1,1 +1,0 @@
-![](http://www.stcsm.gov.cn/P/C/153432.htm)
