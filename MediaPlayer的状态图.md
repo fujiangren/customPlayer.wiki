@@ -14,7 +14,7 @@ getCurrentPosition(), getDuration(), getVideoHeight(), getVideoWidth(), setAudio
 由于支持的音视频格式分辨率过高，输入数据流超时，或者其他各种各样的原因导致播放失败。在这种错误的条件下，如果用户事先通过setOnListener注册过OnErrorListener，当player内部调用OnErrorKistener.OnError回调的时候，将会返回错误信息。一旦有错误，MediaPlayer会进入Error状态，为了重新使用MediaPlayer，调用reset函数，这时候将重新恢复到Idle状态，所以需要给MediaPlayer设置监听，出错后就要从播放器内部找到错误原因。
 
 
-
-4、
+4、Initialized状态
+当调用setDataSource(FileDescriptor)、setDataSource(String)、setDataSource(Contex,Uri)、setDataSource(FileDescriptor,long,long)其中一个构造函数，将MediaPlayer的Idle状态变成Initialized状态,如果setDataSource在非Idle状态时候调用,会抛出IllegalStateException异常,当重载setDataSource时,需要抛出LllegalArgumentExcption和IOException这两个异常
 
 
