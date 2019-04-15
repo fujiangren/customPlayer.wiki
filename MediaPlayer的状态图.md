@@ -17,4 +17,5 @@ getCurrentPosition(), getDuration(), getVideoHeight(), getVideoWidth(), setAudio
 4、Initialized状态
 当调用setDataSource(FileDescriptor)、setDataSource(String)、setDataSource(Contex,Uri)、setDataSource(FileDescriptor,long,long)其中一个构造函数，将MediaPlayer的Idle状态变成Initialized状态,如果setDataSource在非Idle状态时候调用,会抛出IllegalStateException异常,当重载setDataSource时,需要抛出LllegalArgumentExcption和IOException这两个异常
 
-
+5、Prepared状态
+MediaPlayer有两种途径到达Prepared状态，一种是同步方式，另一种是异步方式。同步方式主要是本地音视频文件，异步方式主要适用网络数据，需要缓冲数据。调用prepare将MediaPlayer的Initialized状态变成Prepared状态，或者调用prepareAsyns将MediaPlayer的Initiakized状态变成Preparing状态，最后到Prepared状态。如果应用层事先注册过setOnPrepareListener，播放器内部将回调用户设置的OnPrepareListener的onPrepared回调函数。注意，Preparing是瞬间状态，可理解为时间比较短。
